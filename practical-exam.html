@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实操考核模拟 - 新能源汽车驱动电机技术学习平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>新能源汽车驱动电机及控制技术练习平台</h1>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="knowledge.html">电机知识库</a></li>
+                <li><a href="knowledge-base.html">考点知识库</a></li>
+                <li><a href="exam.html">模拟考试</a></li>
+                <li><a href="competition-guide.html">竞赛指南</a></li>
+                <li><a href="practical-exam.html" class="active">实操考核模拟</a></li>
+                <li><a href="progress.html">学习进度</a></li>
+                <li><a href="wrong-questions.html">错题集</a></li>
+                <li><a href="review-report.html">复盘报告</a></li>
+                <li><a href="user-center.html">个人中心</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <style>
+        .practical-exam-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .practical-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .practical-header h1 {
+            color: #004085;
+            margin-bottom: 10px;
+        }
+        
+        .practical-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            color: #666;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .tab-button:hover {
+            color: #0066cc;
+        }
+        
+        .tab-button.active {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0066cc;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .task-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-card h3 {
+            color: #004085;
+            margin-bottom: 15px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-info {
+            margin-bottom: 20px;
+        }
+        
+        .task-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .task-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .task-description {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .task-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-start-task {
+            flex: 1;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-start-task:hover {
+            background-color: #0052a3;
+        }
+        
+        .btn-view-details {
+            padding: 12px 20px;
+            background-color: #f8f9fa;
+            color: #666;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-view-details:hover {
+            background-color: #e9ecef;
+            color: #333;
+        }
+        
+        /* 模拟操作界面样式 */
+        .simulation-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .simulation-header {
+            background-color: #004085;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .simulation-header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+        
+        .simulation-time {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .simulation-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 600px;
+        }
+        
+        .simulation-sidebar {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #eee;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-section h4 {
+            color: #004085;
+            margin-bottom: 15px;
+            font-size: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tool-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tool-item {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background-color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tool-item:hover {
+            background-color: #e3f2fd;
+            border-color: #0066cc;
+        }
+        
+        .tool-item.active {
+            background-color: #e3f2fd;
+            border-color: #0066cc;
+            color: #0066cc;
+        }
+        
+        .steps-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .step-item {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background-color: white;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .step-item.completed {
+            background-color: #e8f5e9;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+        
+        .step-item.current {
+            background-color: #fff8e1;
+            border-color: #ff9800;
+            border-width: 2px;
+            font-weight: bold;
+        }
+        
+        .main-simulation-area {
+            padding: 30px;
+            background-color: #fafafa;
+            position: relative;
+        }
+        
+        .simulation-stage {
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .component-image {
+            max-width: 100%;
+            max-height: 300px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .instruction-box {
+            background-color: #f0f7ff;
+            border-left: 4px solid #0066cc;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+            max-width: 600px;
+            text-align: left;
+        }
+        
+        .instruction-box h4 {
+            color: #004085;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-next-step {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-next-step:hover {
+            background-color: #45a049;
+        }
+        
+        .btn-prev-step {
+            background-color: #f8f9fa;
+            color: #666;
+            border: 1px solid #ddd;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-prev-step:hover {
+            background-color: #e9ecef;
+            color: #333;
+        }
+        
+        .btn-exit-simulation {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-exit-simulation:hover {
+            background-color: #c82333;
+        }
+        
+        @media (max-width: 768px) {
+            .task-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .simulation-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .simulation-sidebar {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .simulation-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>新能源汽车驱动电机及控制技术</h1>
+            <p>中职组 & 高校组 题目练习平台</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="knowledge.html">电机知识库</a></li>
+                <li><a href="knowledge-base.html">考点知识库</a></li>
+                <li><a href="exam.html">模拟考试</a></li>
+                <li><a href="competition-guide.html">竞赛指南</a></li>
+                <li><a href="practical-exam.html" class="active">实操考核模拟</a></li>
+                <li><a href="progress.html">学习进度</a></li>
+                <li><a href="wrong-questions.html">错题集</a></li>
+                <li><a href="review-report.html">复盘报告</a></li>
+                <li><a href="user-center.html">个人中心</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="practical-exam-container">
+        <div class="practical-header">
+            <h1>实操考核模拟</h1>
+            <p>虚拟仿真操作，体验真实竞赛环境</p>
+        </div>
+        
+        <div class="practical-tabs">
+            <button class="tab-button active" data-tab="disassembly">拆装调试</button>
+            <button class="tab-button" data-tab="fault-detection">故障检测</button>
+        </div>
+        
+        <!-- 拆装调试任务列表 -->
+        <div id="disassembly" class="tab-content active">
+            <div class="task-grid">
+                <div class="task-card">
+                    <h3>🔧 动力总成拆装</h3>
+                    <div class="task-info">
+                        <div class="task-meta">
+                            <span>⏱️ 60分钟</span>
+                            <span>🔍 中等难度</span>
+                            <span>📊 10分</span>
+                        </div>
+                        <p class="task-description">按照标准流程完成驱动电机与减速器的拆装，要求操作规范、工具使用正确，记录关键步骤和技术参数。</p>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-start-task" onclick="startSimulation('disassembly1')">开始操作</button>
+                        <button class="btn-view-details">查看详情</button>
+                    </div>
+                </div>
+                
+                <div class="task-card">
+                    <h3>⚙️ 八合一智能前驱控制器拆装</h3>
+                    <div class="task-info">
+                        <div class="task-meta">
+                            <span>⏱️ 45分钟</span>
+                            <span>🔍 较高难度</span>
+                            <span>📊 12分</span>
+                        </div>
+                        <p class="task-description">完成八合一智能前驱控制器的拆卸、检查、组装和基本调试，重点掌握高压部件的安全操作规范。</p>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-start-task" onclick="startSimulation('disassembly2')">开始操作</button>
+                        <button class="btn-view-details">查看详情</button>
+                    </div>
+                </div>
+                
+                <div class="task-card">
+                    <h3>🚗 变速器拆装</h3>
+                    <div class="task-info">
+                        <div class="task-meta">
+                            <span>⏱️ 75分钟</span>
+                            <span>🔍 较高难度</span>
+                            <span>📊 13分</span>
+                        </div>
+                        <p class="task-description">进行新能源汽车变速器的分解、清洁、检查和装配，学习齿轮、轴承等关键部件的检查方法和装配要求。</p>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-start-task" onclick="startSimulation('disassembly3')">开始操作</button>
+                        <button class="btn-view-details">查看详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 故障检测任务列表 -->
+        <div id="fault-detection" class="tab-content">
+            <div class="task-grid">
+                <div class="task-card">
+                    <h3>🔍 驱动电机旋变故障</h3>
+                    <div class="task-info">
+                        <div class="task-meta">
+                            <span>⏱️ 30分钟</span>
+                            <span>🔍 中等难度</span>
+                            <span>📊 8分</span>
+                        </div>
+                        <p class="task-description">检测和诊断旋转变压器故障，使用万用表等工具进行阻值测量和信号检测，分析故障原因并提出解决方案。</p>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-start-task" onclick="startSimulation('fault1')">开始操作</button>
+                        <button class="btn-view-details">查看详情</button>
+                    </div>
+                </div>
+                
+                <div class="task-card">
+                    <h3>⚡ 绝缘故障检测</h3>
+                    <div class="task-info">
+                        <div class="task-meta">
+                            <span>⏱️ 40分钟</span>
+                            <span>🔍 较高难度</span>
+                            <span>📊 10分</span>
+                        </div>
+                        <p class="task-description">使用绝缘电阻测试仪进行绝缘性能检测，判断高压系统绝缘状态是否符合安全标准，分析可能的故障点。</p>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-start-task" onclick="startSimulation('fault2')">开始操作</button>
+                        <button class="btn-view-details">查看详情</button>
+                    </div>
+                </div>
+                
+                <div class="task-card">
+                    <h3>🌡️ 过温故障诊断</h3>
+                    <div class="task-info">
+                        <div class="task-meta">
+                            <span>⏱️ 35分钟</span>
+                            <span>🔍 中等难度</span>
+                            <span>📊 9分</span>
+                        </div>
+                        <p class="task-description">分析温度传感器异常和散热系统问题，使用诊断仪读取故障码和数据流，找出导致电机过热的原因。</p>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-start-task" onclick="startSimulation('fault3')">开始操作</button>
+                        <button class="btn-view-details">查看详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 模拟操作界面 -->
+        <div id="simulation-container" class="simulation-container">
+            <div class="simulation-header">
+                <h2 id="simulation-title">动力总成拆装模拟</h2>
+                <div class="simulation-controls">
+                    <span class="simulation-time" id="simulation-timer">00:00:00</span>
+                    <button class="btn-exit-simulation" onclick="exitSimulation()">退出模拟</button>
+                </div>
+            </div>
+            
+            <div class="simulation-content">
+                <div class="simulation-sidebar">
+                    <div class="sidebar-section">
+                        <h4>工具列表</h4>
+                        <ul class="tool-list">
+                            <li class="tool-item">🔧 扭矩扳手</li>
+                            <li class="tool-item">🔨 套筒套装</li>
+                            <li class="tool-item">📏 游标卡尺</li>
+                            <li class="tool-item">🧰 万用表</li>
+                            <li class="tool-item">⚡ 绝缘手套</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h4>操作步骤</h4>
+                        <ul class="steps-list">
+                            <li class="step-item current">步骤1：断开高压电源，佩戴绝缘手套</li>
+                            <li class="step-item">步骤2：拆卸电机连接线束</li>
+                            <li class="step-item">步骤3：拆除固定螺栓（扭矩：80Nm）</li>
+                            <li class="step-item">步骤4：分离电机与减速器</li>
+                            <li class="step-item">步骤5：检查连接面和密封件</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="main-simulation-area">
+                    <div class="simulation-stage">
+                        <img src="https://via.placeholder.com/600x300?text=电机拆装模拟图" alt="电机拆装模拟" class="component-image">
+                        
+                        <div class="instruction-box">
+                            <h4>当前步骤说明</h4>
+                            <p>在开始任何操作前，必须确保高压系统已经断电，并且正确佩戴绝缘防护装备。请先确认维修开关已经断开，并测试系统电压。</p>
+                            <p><strong>安全提示：</strong>高压部件操作必须严格遵守安全规范，未断电状态下禁止触摸任何高压端子。</p>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn-prev-step" disabled>上一步</button>
+                            <button class="btn-next-step" onclick="nextStep()">下一步</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 新能源汽车驱动电机及控制技术题目练习平台. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查用户是否登录
+            const userLoggedIn = localStorage.getItem('userLoggedIn');
+            if (!userLoggedIn) {
+                alert('请先登录后再进行实操模拟');
+                // 不强制跳转，让用户可以浏览任务
+            }
+            
+            // 选项卡切换
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 更新按钮状态
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 显示对应内容
+                    const tabContents = document.querySelectorAll('.tab-content');
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+        
+        // 模拟操作相关
+        let currentSimulation = null;
+        let currentStep = 1;
+        let timerInterval = null;
+        let startTime = 0;
+        
+        function startSimulation(simulationId) {
+            // 检查登录状态
+            const userLoggedIn = localStorage.getItem('userLoggedIn');
+            if (!userLoggedIn) {
+                alert('请先登录后再进行实操模拟');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            currentSimulation = simulationId;
+            currentStep = 1;
+            
+            // 更新模拟标题
+            const titleMap = {
+                'disassembly1': '动力总成拆装模拟',
+                'disassembly2': '八合一智能前驱控制器拆装模拟',
+                'disassembly3': '变速器拆装模拟',
+                'fault1': '驱动电机旋变故障检测模拟',
+                'fault2': '绝缘故障检测模拟',
+                'fault3': '过温故障诊断模拟'
+            };
+            document.getElementById('simulation-title').textContent = titleMap[simulationId] || '实操模拟';
+            
+            // 显示模拟界面，隐藏任务列表
+            document.getElementById('simulation-container').style.display = 'block';
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            // 开始计时
+            startTime = Date.now();
+            updateTimer();
+            timerInterval = setInterval(updateTimer, 1000);
+            
+            // 记录开始练习时间
+            const practiceRecord = {
+                type: 'practical',
+                taskId: simulationId,
+                startTime: new Date().toISOString()
+            };
+            localStorage.setItem('currentPractice', JSON.stringify(practiceRecord));
+        }
+        
+        function exitSimulation() {
+            if (confirm('确定要退出当前模拟操作吗？进度将不会保存。')) {
+                // 停止计时
+                clearInterval(timerInterval);
+                
+                // 隐藏模拟界面，显示任务列表
+                document.getElementById('simulation-container').style.display = 'none';
+                
+                // 显示当前激活的选项卡内容
+                const activeTab = document.querySelector('.tab-button.active').getAttribute('data-tab');
+                document.getElementById(activeTab).classList.add('active');
+                document.getElementById(activeTab).style.display = 'block';
+                
+                // 清除练习记录
+                localStorage.removeItem('currentPractice');
+            }
+        }
+        
+        function nextStep() {
+            const steps = document.querySelectorAll('.step-item');
+            
+            if (currentStep <= steps.length) {
+                // 标记当前步骤为已完成
+                steps[currentStep - 1].classList.remove('current');
+                steps[currentStep - 1].classList.add('completed');
+                
+                // 更新到下一步
+                currentStep++;
+                
+                if (currentStep <= steps.length) {
+                    // 标记新的当前步骤
+                    steps[currentStep - 1].classList.add('current');
+                    
+                    // 更新上一步按钮状态
+                    document.querySelector('.btn-prev-step').disabled = false;
+                    
+                    // 更新说明文本（实际应用中应该根据步骤动态更新）
+                    updateInstruction(currentStep);
+                } else {
+                    // 所有步骤完成
+                    alert('恭喜你完成了所有操作步骤！');
+                    
+                    // 保存练习记录
+                    savePracticeResult();
+                    
+                    // 退出模拟
+                    exitSimulation();
+                }
+            }
+        }
+        
+        function updateInstruction(step) {
+            // 这里应该根据不同步骤更新说明文本
+            // 实际应用中可以从配置文件或数据库中获取
+            const instructionTexts = {
+                2: '现在需要拆卸电机的连接线束，请先确认每个连接器的类型，然后按照正确的顺序拆卸。注意不要用力拉扯线束。',
+                3: '使用扭矩扳手拆除固定螺栓，扭矩值设置为80Nm。请按照对角线顺序逐步松开螺栓，避免部件变形。',
+                4: '小心分离电机与减速器，注意观察是否有定位销或其他连接结构。分离过程中避免碰撞和刮擦。',
+                5: '检查连接面是否有损伤，密封件是否完好。清洁连接面，准备后续装配工作。'
+            };
+            
+            if (instructionTexts[step]) {
+                const instructionBox = document.querySelector('.instruction-box p:first-of-type');
+                if (instructionBox) {
+                    instructionBox.textContent = instructionTexts[step];
+                }
+            }
+        }
+        
+        function updateTimer() {
+            const elapsedTime = Date.now() - startTime;
+            const hours = Math.floor(elapsedTime / 3600000);
+            const minutes = Math.floor((elapsedTime % 3600000) / 60000);
+            const seconds = Math.floor((elapsedTime % 60000) / 1000);
+            
+            const formattedTime = 
+                hours.toString().padStart(2, '0') + ':' +
+                minutes.toString().padStart(2, '0') + ':' +
+                seconds.toString().padStart(2, '0');
+            
+            document.getElementById('simulation-timer').textContent = formattedTime;
+        }
+        
+        function savePracticeResult() {
+            // 获取用户信息
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) return;
+            
+            // 计算用时
+            const endTime = Date.now();
+            const duration = Math.floor((endTime - startTime) / 1000); // 秒
+            
+            // 创建练习记录
+            const result = {
+                userId: currentUser.username,
+                taskId: currentSimulation,
+                taskName: document.getElementById('simulation-title').textContent,
+                duration: duration,
+                stepsCompleted: currentStep - 1,
+                timestamp: new Date().toISOString()
+            };
+            
+            // 保存到localStorage
+            let practiceHistory = JSON.parse(localStorage.getItem('practiceHistory') || '[]');
+            practiceHistory.push(result);
+            localStorage.setItem('practiceHistory', JSON.stringify(practiceHistory));
+            
+            console.log('练习记录已保存:', result);
+        }
+    </script>
+</body>
+</html>

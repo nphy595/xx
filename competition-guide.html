@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>竞赛指南 - 新能源汽车驱动电机技术学习平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .guide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .guide-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #0066cc 0%, #004085 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+        }
+        
+        .guide-header h1 {
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+        
+        .guide-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .guide-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+        
+        .guide-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 20px;
+        }
+        
+        .sidebar-nav h3 {
+            color: #004085;
+            margin-bottom: 20px;
+            font-size: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .nav-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .nav-item {
+            margin-bottom: 10px;
+        }
+        
+        .nav-link {
+            display: block;
+            padding: 12px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(0, 102, 204, 0.05);
+            color: #0066cc;
+        }
+        
+        .nav-link.active {
+            background-color: #0066cc;
+            color: white;
+        }
+        
+        .sidebar-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .info-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .info-card h4 {
+            color: #004085;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .info-card p {
+            color: #666;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        
+        .guide-main {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            color: #004085;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            font-size: 24px;
+        }
+        
+        .content-section {
+            margin-bottom: 40px;
+        }
+        
+        .content-section h3 {
+            color: #0066cc;
+            margin: 25px 0 15px;
+            font-size: 20px;
+        }
+        
+        .content-section h4 {
+            color: #004085;
+            margin: 20px 0 10px;
+            font-size: 16px;
+        }
+        
+        .content-section p {
+            color: #333;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .content-section ul,
+        .content-section ol {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .content-section li {
+            margin-bottom: 10px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .highlight-box {
+            background-color: #f0f7ff;
+            border-left: 4px solid #0066cc;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .highlight-box p {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .warning-box {
+            background-color: #fff7e6;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .scoring-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .scoring-table th,
+        .scoring-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .scoring-table th {
+            background-color: #f8f9fa;
+            color: #004085;
+            font-weight: bold;
+        }
+        
+        .scoring-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .process-step {
+            display: flex;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background-color: #0066cc;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-content h4 {
+            margin-top: 0;
+            color: #004085;
+        }
+        
+        .video-container {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .video-placeholder {
+            background-color: #333;
+            color: white;
+            padding: 60px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .video-btn {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .video-btn:hover {
+            background-color: #0052a3;
+        }
+        
+        @media (max-width: 992px) {
+            .guide-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .guide-sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .guide-header {
+                padding: 30px 15px;
+            }
+            
+            .guide-header h1 {
+                font-size: 24px;
+            }
+            
+            .guide-header p {
+                font-size: 16px;
+            }
+            
+            .guide-main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>新能源汽车驱动电机及控制技术</h1>
+            <p>中职组 & 高校组 题目练习平台</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="knowledge.html">电机知识库</a></li>
+                <li><a href="knowledge-base.html">考点知识库</a></li>
+                <li><a href="exam.html">模拟考试</a></li>
+                <li><a href="competition-guide.html" class="active">竞赛指南</a></li>
+                <li><a href="practical-exam.html">实操考核模拟</a></li>
+                <li><a href="progress.html">学习进度</a></li>
+                <li><a href="wrong-questions.html">错题集</a></li>
+                <li><a href="review-report.html">复盘报告</a></li>
+                <li><a href="user-center.html">个人中心</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="guide-container">
+        <div class="guide-header">
+            <h1>竞赛指南</h1>
+            <p>2024一带一路暨金砖国家技能发展与技术创新大赛</p>
+            <p>新能源汽车驱动电机及控制技术赛项</p>
+        </div>
+        
+        <div class="guide-content">
+            <div class="guide-sidebar">
+                <div class="sidebar-nav">
+                    <h3>指南目录</h3>
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="#overview" class="nav-link active">赛项概况</a></li>
+                        <li class="nav-item"><a href="#competition-content">竞赛内容</a></li>
+                        <li class="nav-item"><a href="#scoring-standard">评分标准</a></li>
+                        <li class="nav-item"><a href="#competition-rules">竞赛规则</a></li>
+                        <li class="nav-item"><a href="#preparation">备赛指南</a></li>
+                        <li class="nav-item"><a href="#important-notes">注意事项</a></li>
+                        <li class="nav-item"><a href="#sample-questions">样题解析</a></li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-info">
+                    <div class="info-card">
+                        <h4>竞赛时长</h4>
+                        <p>理论考核：90分钟<br>
+                        实操考核：180分钟</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>参赛资格</h4>
+                        <p>中职组：中等职业学校在校生<br>
+                        高校组：高等院校在校生</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>奖项设置</h4>
+                        <p>设一、二、三等奖及优胜奖<br>
+                        获奖比例分别为10%、20%、30%、40%</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="guide-main">
+                <section id="overview" class="content-section">
+                    <h2 class="section-title">赛项概况</h2>
+                    
+                    <p>本赛项以新能源汽车驱动电机及控制系统的检测、诊断和维修为核心，重点考察参赛选手对新能源汽车驱动系统的理论知识掌握和实际操作技能。</p>
+                    
+                    <div class="highlight-box">
+                        <p>🔍 <strong>赛项目标</strong></p>
+                        <p>培养具有新能源汽车驱动系统检测、诊断、维修能力的技术技能型人才，促进新能源汽车产业高技能人才队伍建设。</p>
+                    </div>
+                    
+                    <h3>赛项特点</h3>
+                    <ul>
+                        <li><strong>紧密结合实际</strong>：基于真实新能源汽车驱动系统设计竞赛任务</li>
+                        <li><strong>突出技能应用</strong>：注重实际操作能力和故障诊断思维</li>
+                        <li><strong>体现行业标准</strong>：严格按照国家标准和行业规范设置考核内容</li>
+                        <li><strong>强调安全意识</strong>：重点考察高压安全操作规范执行</li>
+                    </ul>
+                </section>
+                
+                <section id="competition-content" class="content-section">
+                    <h2 class="section-title">竞赛内容</h2>
+                    
+                    <h3>1. 理论考核（30%）</h3>
+                    <ul>
+                        <li><strong>单选题（40题，40分）</strong>：基础知识、安全规范、原理概念等</li>
+                        <li><strong>多选题（20题，20分）</strong>：系统组成、故障分析、操作流程等</li>
+                        <li><strong>判断题（40题，40分）</strong>：安全操作、维修规范、技术标准等</li>
+                    </ul>
+                    
+                    <h3>2. 实操考核（70%）</h3>
+                    <h4>拆装调试模块（35%）</h4>
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>动力总成拆装</h4>
+                            <p>按照标准流程完成驱动电机与减速器的拆装，要求操作规范、工具使用正确。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>八合一智能前驱控制器拆装</h4>
+                            <p>完成控制器的拆卸、检查、组装和基本调试。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>变速器拆装</h4>
+                            <p>进行变速器的分解、清洁、检查和装配。</p>
+                        </div>
+                    </div>
+                    
+                    <h4>故障检测模块（35%）</h4>
+                    <ul>
+                        <li><strong>驱动电机旋变故障</strong>：检测和诊断旋转变压器故障</li>
+                        <li><strong>绝缘故障</strong>：使用绝缘电阻测试仪进行绝缘性能检测</li>
+                        <li><strong>过温故障</strong>：分析温度传感器异常和散热系统问题</li>
+                        <li><strong>控制器故障</strong>：诊断功率模块、控制电路等故障</li>
+                        <li><strong>通信故障</strong>：排查CAN总线通信异常</li>
+                        <li><strong>高压互锁故障</strong>：检查高压安全系统</li>
+                    </ul>
+                </section>
+                
+                <section id="scoring-standard" class="content-section">
+                    <h2 class="section-title">评分标准</h2>
+                    
+                    <table class="scoring-table">
+                        <tr>
+                            <th>考核模块</th>
+                            <th>分值占比</th>
+                            <th>评分要点</th>
+                        </tr>
+                        <tr>
+                            <td>理论考核</td>
+                            <td>30%</td>
+                            <td>答题正确率、完成时间</td>
+                        </tr>
+                        <tr>
+                            <td>拆装调试</td>
+                            <td>35%</td>
+                            <td>步骤完整性（40%）、操作规范性（30%）、结果正确性（30%）</td>
+                        </tr>
+                        <tr>
+                            <td>故障检测</td>
+                            <td>35%</td>
+                            <td>故障诊断准确性（40%）、检测流程规范性（30%）、维修方案合理性（30%）</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="warning-box">
+                        <p>⚠️ <strong>扣分项目</strong></p>
+                        <ul>
+                            <li>违反高压安全操作规程，一次扣10-20分</li>
+                            <li>工具使用不当或损坏设备，一次扣5-15分</li>
+                            <li>操作步骤错误，视情节扣3-10分</li>
+                            <li>超时完成，每超5分钟扣2分</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section id="competition-rules" class="content-section">
+                    <h2 class="section-title">竞赛规则</h2>
+                    
+                    <h3>参赛要求</h3>
+                    <ol>
+                        <li>参赛选手需携带身份证、学生证等有效证件</li>
+                        <li>按规定时间到达赛场，迟到超过30分钟不得入场</li>
+                        <li>服从裁判安排，遵守赛场纪律</li>
+                    </ol>
+                    
+                    <h3>赛场规则</h3>
+                    <ul>
+                        <li>禁止携带手机等通讯设备进入赛场</li>
+                        <li>禁止互相交流或传递物品</li>
+                        <li>爱护赛场设备，如有损坏需照价赔偿</li>
+                        <li>完成任务后需清理工位，整理工具</li>
+                    </ul>
+                </section>
+                
+                <section id="preparation" class="content-section">
+                    <h2 class="section-title">备赛指南</h2>
+                    
+                    <h3>理论知识准备</h3>
+                    <ul>
+                        <li>系统学习新能源汽车驱动电机原理</li>
+                        <li>掌握电机控制技术基础知识</li>
+                        <li>熟悉高压安全操作规范</li>
+                        <li>了解相关国家标准（如GB/T 18488系列）</li>
+                    </ul>
+                    
+                    <h3>实操技能准备</h3>
+                    <ul>
+                        <li>加强工具使用规范性训练</li>
+                        <li>反复练习拆装流程，提高熟练程度</li>
+                        <li>针对性训练故障诊断思路和方法</li>
+                        <li>模拟真实竞赛环境进行计时练习</li>
+                    </ul>
+                    
+                    <div class="video-container">
+                        <div class="video-placeholder">📹 驱动电机零位标定操作演示</div>
+                        <div class="video-controls">
+                            <button class="video-btn">播放视频</button>
+                            <button class="video-btn">下载视频</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 新能源汽车驱动电机及控制技术题目练习平台. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航菜单切换
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 更新活动状态
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 滚动到对应部分
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // 视频按钮模拟
+            const videoBtns = document.querySelectorAll('.video-btn');
+            videoBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    alert('视频功能正在开发中');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

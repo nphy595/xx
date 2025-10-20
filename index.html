@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新能源汽车驱动电机及控制技术题目练习平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>新能源汽车驱动电机及控制技术</h1>
+            <p>中职组 & 高校组 题目练习平台</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html" class="active">首页</a></li>
+                <li><a href="knowledge.html">电机知识库</a></li>
+                <li><a href="knowledge-base.html">考点知识库</a></li>
+                <li><a href="exam.html">模拟考试</a></li>
+                <li><a href="competition-guide.html">竞赛指南</a></li>
+                <li><a href="practical-exam.html">实操考核模拟</a></li>
+                <li><a href="progress.html">学习进度</a></li>
+                <li><a href="wrong-questions.html">错题集</a></li>
+                <li><a href="review-report.html">复盘报告</a></li>
+                <li><a href="user-center.html">个人中心</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="section">
+        <div class="container">
+            <div class="hero">
+                <h2>提升专业技能，备战竞赛</h2>
+                <p>本平台提供新能源汽车驱动电机及控制技术相关题目练习，帮助参赛选手熟悉赛题类型，提高专业知识水平。</p>
+                <a href="#practice" class="btn-primary">开始练习</a>
+                <a href="exam.html" class="btn-secondary">模拟考试</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="categories" class="section">
+        <div class="container">
+            <h2>题目分类</h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="motor-basics">
+                    <h3>电机基础知识</h3>
+                    <p>包括电机原理、结构组成、分类等基础知识题目</p>
+                </div>
+                <div class="category-card" data-category="motor-control">
+                    <h3>电机控制技术</h3>
+                    <p>包括控制策略、驱动电路、控制算法等题目</p>
+                </div>
+                <div class="category-card" data-category="system-integration">
+                    <h3>系统集成应用</h3>
+                    <p>包括系统架构、故障诊断、性能测试等题目</p>
+                </div>
+                <div class="category-card" data-category="virtual-simulation">
+                    <h3>虚拟仿真操作</h3>
+                    <p>包括仿真环境操作、参数设置、结果分析等题目</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="practice" class="section">
+        <div class="container">
+            <h2>开始练习</h2>
+            <div id="practice-container">
+                <div class="practice-options">
+                    <label for="category-select">选择题目分类：</label>
+                    <select id="category-select">
+                        <option value="all">全部题目</option>
+                        <option value="motor-basics">电机基础知识</option>
+                        <option value="motor-control">电机控制技术</option>
+                        <option value="system-integration">系统集成应用</option>
+                        <option value="virtual-simulation">虚拟仿真操作</option>
+                    </select>
+                    <label for="difficulty-select">选择难度：</label>
+                    <select id="difficulty-select">
+                        <option value="all">全部难度</option>
+                        <option value="easy">简单</option>
+                        <option value="medium">中等</option>
+                        <option value="hard">困难</option>
+                    </select>
+                    <button id="start-practice-btn" class="btn-primary">开始练习</button>
+                </div>
+                
+                <div id="question-container" class="hidden">
+                    <div class="question-header">
+                        <span id="question-number">第 1 题</span>
+                        <span id="question-difficulty" class="difficulty-tag">难度：简单</span>
+                    </div>
+                    <div id="question-content" class="question-content">
+                        <!-- 题目内容将通过JavaScript动态加载 -->
+                    </div>
+                    <div id="question-options" class="question-options">
+                        <!-- 选项内容将通过JavaScript动态加载 -->
+                    </div>
+                    <div class="question-actions">
+                        <button id="prev-question-btn" class="btn-secondary">上一题</button>
+                        <button id="next-question-btn" class="btn-secondary">下一题</button>
+                        <button id="submit-answer-btn" class="btn-primary">提交答案</button>
+                    </div>
+                </div>
+                
+                <div id="result-container" class="hidden">
+                    <h3>练习结果</h3>
+                    <p>得分：<span id="score">0</span>/<span id="total-questions">0</span></p>
+                    <p>正确率：<span id="accuracy">0</span>%</p>
+                    <div id="incorrect-questions">
+                        <!-- 错误题目解析将通过JavaScript动态加载 -->
+                    </div>
+                    <button id="restart-practice-btn" class="btn-primary">重新练习</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>关于平台</h2>
+            <p>本平台旨在为参加新能源汽车驱动电机及控制技术（虚拟仿真）赛项的中职组和高校组选手提供题目练习资源，帮助选手熟悉赛题类型和内容，提高专业技能水平。</p>
+            <p>平台包含电机基础知识、电机控制技术、系统集成应用、虚拟仿真操作等多个类别的题目，涵盖不同难度级别，适合各类选手进行针对性练习。</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 新能源汽车驱动电机及控制技术题目练习平台. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script src="js/questions.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

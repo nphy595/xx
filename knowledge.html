@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电机知识库 - 新能源汽车驱动电机及控制技术</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .knowledge-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .knowledge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .knowledge-card-header {
+            background: linear-gradient(135deg, #1e5799 0%, #2989d8 100%);
+            color: white;
+            padding: 20px;
+        }
+        
+        .knowledge-card-header h3 {
+            margin: 0;
+            font-size: 1.4em;
+        }
+        
+        .knowledge-card-body {
+            padding: 20px;
+        }
+        
+        .knowledge-card-body p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .knowledge-card-footer {
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .knowledge-tag {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #e3f2fd;
+            color: #1976d2;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .knowledge-detail {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        
+        .knowledge-detail h3 {
+            color: #1e5799;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e3f2fd;
+        }
+        
+        .knowledge-detail-content {
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .knowledge-detail-content h4 {
+            color: #2989d8;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .knowledge-detail-content ul,
+        .knowledge-detail-content ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .knowledge-detail-content li {
+            margin-bottom: 8px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2989d8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .pdf-resource {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2989d8;
+        }
+        
+        .pdf-icon {
+            width: 40px;
+            height: 50px;
+            background-color: #dc3545;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+        
+        .pdf-info h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        
+        .pdf-info p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #2989d8;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        
+        .resource-link:hover {
+            background-color: #1e5799;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>新能源汽车驱动电机及控制技术</h1>
+            <p>中职组 & 高校组 题目练习平台</p>
+        </div>
+    </header>
+
+    <nav>
+            <div class="container">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="index.html#categories">题目分类</a></li>
+                    <li><a href="index.html#practice">开始练习</a></li>
+                    <li><a href="knowledge.html" class="active">电机知识库</a></li>
+                    <li><a href="knowledge-base.html">考点知识库</a></li>
+                    <li><a href="exam.html">模拟考试</a></li>
+                    <li><a href="competition-guide.html">竞赛指南</a></li>
+                    <li><a href="practical-exam.html">实操考核模拟</a></li>
+                    <li><a href="progress.html">学习进度</a></li>
+                    <li><a href="wrong-questions.html">错题集</a></li>
+                    <li><a href="review-report.html">复盘报告</a></li>
+                    <li><a href="user-center.html">个人中心</a></li>
+                    <li><a href="index.html#about">关于平台</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    <section class="section">
+        <div class="container">
+            <h2>电机知识库</h2>
+            <p class="text-center" style="max-width: 800px; margin: 0 auto 30px; color: #666;">本知识库提供新能源汽车驱动电机及控制技术相关的学习资料，帮助参赛选手深入理解专业知识。</p>
+            
+            <div id="knowledge-categories">
+                <div class="knowledge-grid">
+                    <div class="knowledge-card" data-category="motor-types">
+                        <div class="knowledge-card-header">
+                            <h3>电机类型与原理</h3>
+                        </div>
+                        <div class="knowledge-card-body">
+                            <p>介绍新能源汽车常用的电机类型、工作原理、结构特点和性能对比。</p>
+                        </div>
+                        <div class="knowledge-card-footer">
+                            <span class="knowledge-tag">直流电机</span>
+                            <span class="knowledge-tag">异步电机</span>
+                            <span class="knowledge-tag">永磁同步电机</span>
+                        </div>
+                    </div>
+                    
+                    <div class="knowledge-card" data-category="motor-control">
+                        <div class="knowledge-card-header">
+                            <h3>电机控制技术</h3>
+                        </div>
+                        <div class="knowledge-card-body">
+                            <p>详细讲解电机控制策略、驱动电路、控制算法及实现方法。</p>
+                        </div>
+                        <div class="knowledge-card-footer">
+                            <span class="knowledge-tag">矢量控制</span>
+                            <span class="knowledge-tag">直接转矩控制</span>
+                            <span class="knowledge-tag">PWM技术</span>
+                        </div>
+                    </div>
+                    
+                    <div class="knowledge-card" data-category="system-integration">
+                        <div class="knowledge-card-header">
+                            <h3>系统集成与应用</h3>
+                        </div>
+                        <div class="knowledge-card-body">
+                            <p>探讨电机系统在新能源汽车中的集成应用、动力匹配和性能优化。</p>
+                        </div>
+                        <div class="knowledge-card-footer">
+                            <span class="knowledge-tag">动力系统</span>
+                            <span class="knowledge-tag">传动匹配</span>
+                            <span class="knowledge-tag">能量管理</span>
+                        </div>
+                    </div>
+                    
+                    <div class="knowledge-card" data-category="fault-diagnosis">
+                        <div class="knowledge-card-header">
+                            <h3>故障诊断与维护</h3>
+                        </div>
+                        <div class="knowledge-card-body">
+                            <p>介绍电机系统常见故障的诊断方法、维修技术和预防措施。</p>
+                        </div>
+                        <div class="knowledge-card-footer">
+                            <span class="knowledge-tag">故障诊断</span>
+                            <span class="knowledge-tag">维修技术</span>
+                            <span class="knowledge-tag">状态监测</span>
+                        </div>
+                    </div>
+                    
+                    <div class="knowledge-card" data-category="simulation-tech">
+                        <div class="knowledge-card-header">
+                            <h3>虚拟仿真技术</h3>
+                        </div>
+                        <div class="knowledge-card-body">
+                            <p>讲解电机系统虚拟仿真的基本原理、软件工具和应用方法。</p>
+                        </div>
+                        <div class="knowledge-card-footer">
+                            <span class="knowledge-tag">仿真软件</span>
+                            <span class="knowledge-tag">建模方法</span>
+                            <span class="knowledge-tag">参数优化</span>
+                        </div>
+                    </div>
+                    
+                    <div class="knowledge-card" data-category="industry-standard">
+                        <div class="knowledge-card-header">
+                            <h3>行业标准与规范</h3>
+                        </div>
+                        <div class="knowledge-card-body">
+                            <p>汇总新能源汽车电机系统相关的国家标准、行业规范和测试方法。</p>
+                        </div>
+                        <div class="knowledge-card-footer">
+                            <span class="knowledge-tag">国家标准</span>
+                            <span class="knowledge-tag">测试方法</span>
+                            <span class="knowledge-tag">认证要求</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="knowledge-detail" class="hidden">
+                <div class="knowledge-detail">
+                    <h3 id="detail-title">知识详情</h3>
+                    <div id="detail-content" class="knowledge-detail-content">
+                        <!-- 知识详情内容将通过JavaScript动态加载 -->
+                    </div>
+                    <a href="#" class="back-link" onclick="showKnowledgeList(); return false;">返回知识列表</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2>推荐学习资源</h2>
+            <div class="knowledge-grid" style="margin-top: 30px;">
+                <div class="knowledge-card">
+                    <div class="knowledge-card-header" style="background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);">
+                        <h3>电子书籍</h3>
+                    </div>
+                    <div class="knowledge-card-body">
+                        <div class="pdf-resource">
+                            <div class="pdf-icon">PDF</div>
+                            <div class="pdf-info">
+                                <h4>新能源汽车电机驱动技术</h4>
+                                <p>详细介绍新能源汽车电机系统的基础理论和应用技术</p>
+                            </div>
+                        </div>
+                        <div class="pdf-resource">
+                            <div class="pdf-icon">PDF</div>
+                            <div class="pdf-info">
+                                <h4>电机控制原理与应用</h4>
+                                <p>深入讲解现代电机控制理论和实际应用案例</p>
+                            </div>
+                        </div>
+                        <div class="pdf-resource">
+                            <div class="pdf-icon">PDF</div>
+                            <div class="pdf-info">
+                                <h4>电动汽车动力系统设计</h4>
+                                <p>系统介绍电动汽车动力系统的设计方法和优化策略</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="knowledge-card">
+                    <div class="knowledge-card-header" style="background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);">
+                        <h3>教学视频</h3>
+                    </div>
+                    <div class="knowledge-card-body">
+                        <p>以下是一些推荐的教学视频资源，帮助您更直观地学习电机控制技术：</p>
+                        <ul>
+                            <li>永磁同步电机工作原理动画演示</li>
+                            <li>电机矢量控制算法详解</li>
+                            <li>新能源汽车动力系统拆解分析</li>
+                            <li>电机控制器设计与调试实战</li>
+                            <li>虚拟仿真软件使用教程</li>
+                        </ul>
+                        <p>视频资源持续更新中...</p>
+                    </div>
+                </div>
+                
+                <div class="knowledge-card">
+                    <div class="knowledge-card-header" style="background: linear-gradient(135deg, #9c27b0 0%, #ba68c8 100%);">
+                        <h3>技术文档</h3>
+                    </div>
+                    <div class="knowledge-card-body">
+                        <p>行业标准和技术规范文档：</p>
+                        <ul>
+                            <li>GB/T 18488.1-2015 电动汽车用电机及其控制器</li>
+                            <li>GB/T 18488.2-2015 电动汽车用电机及其控制器</li>
+                            <li>QC/T 893-2011 电动汽车用驱动电机系统</li>
+                            <li>电动汽车动力性能测试方法</li>
+                            <li>新能源汽车电机系统可靠性要求</li>
+                        </ul>
+                        <p>点击下载最新技术文档</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 新能源汽车驱动电机及控制技术题目练习平台. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 知识库内容数据
+        const knowledgeContent = {
+            'motor-types': {
+                title: '电机类型与原理',
+                content: `
+                    <h4>1. 直流电机</h4>
+                    <p>直流电机是最早应用于电动汽车的电机类型，具有控制简单、调速性能好的特点。但由于其存在电刷和换向器，维护成本较高，效率相对较低，目前在新能源汽车中的应用逐渐减少。</p>
+                    
+                    <h4>2. 异步电机</h4>
+                    <p>异步电机（感应电机）具有结构简单、可靠性高、成本低等优点。其转子上没有永磁体，通过电磁感应原理工作。异步电机在高速运行时效率较高，但在低速时效率相对较低。</p>
+                    
+                    <h4>3. 永磁同步电机</h4>
+                    <p>永磁同步电机是目前新能源汽车中应用最广泛的电机类型，具有高效率、高功率密度、良好的调速性能等优点。其转子采用永磁体，不需要励磁电流，因此效率较高。</p>
+                    
+                    <h4>4. 开关磁阻电机</h4>
+                    <p>开关磁阻电机结构简单坚固，成本低，调速范围宽。但由于其转矩波动较大，振动和噪声问题较为明显，在乘用车中的应用相对较少。</p>
+                    
+                    <h4>5. 电机性能对比</h4>
+                    <p>不同类型的电机在效率、功率密度、成本、可靠性等方面各有优劣。在新能源汽车的设计中，需要根据具体的应用需求和使用环境选择合适的电机类型。</p>
+                `
+            },
+            'motor-control': {
+                title: '电机控制技术',
+                content: `
+                    <h4>1. 电机控制基本原理</h4>
+                    <p>电机控制的核心是通过调节电机的电压、电流和频率等参数，实现对电机转速、转矩和功率的精确控制。现代电机控制系统通常采用电力电子器件（如IGBT）组成的变换器来实现电能的变换和控制。</p>
+                    
+                    <h4>2. 矢量控制（FOC）</h4>
+                    <p>矢量控制是一种高性能的电机控制策略，通过将三相定子电流分解为励磁电流和转矩电流两个分量，实现对电机的解耦控制。矢量控制可以显著提高电机的动态响应性能和控制精度。</p>
+                    <ul>
+                        <li> Clarke变换和Park变换</li>
+                        <li> 电流闭环控制</li>
+                        <li> 速度闭环控制</li>
+                        <li> 位置闭环控制</li>
+                    </ul>
+                    
+                    <h4>3. 直接转矩控制（DTC）</h4>
+                    <p>直接转矩控制是另一种高性能的电机控制策略，它直接控制电机的转矩和磁链，不需要复杂的坐标变换。DTC具有动态响应快、结构简单的优点。</p>
+                    
+                    <h4>4. PWM技术</h4>
+                    <p>脉冲宽度调制（PWM）是电机控制中的关键技术，通过调节脉冲的占空比来控制输出电压的平均值。常用的PWM控制方法包括：</p>
+                    <ul>
+                        <li>正弦波PWM（SPWM）</li>
+                        <li>空间矢量PWM（SVPWM）</li>
+                        <li>随机PWM</li>
+                        <li>过调制PWM</li>
+                    </ul>
+                    
+                    <h4>5. 再生制动控制</h4>
+                    <p>再生制动是新能源汽车的重要特性，通过将电机作为发电机运行，将车辆的动能转化为电能并回收存储。再生制动控制系统需要协调电机控制和电池管理系统。</p>
+                `
+            },
+            'system-integration': {
+                title: '系统集成与应用',
+                content: `
+                    <h4>1. 新能源汽车动力系统架构</h4>
+                    <p>新能源汽车动力系统主要包括驱动电机、电机控制器、动力电池、传动系统等核心部件。根据动力系统的结构特点，可以分为多种不同的架构形式：</p>
+                    <ul>
+                        <li>集中驱动式</li>
+                        <li>分布式驱动式</li>
+                        <li>混合动力式</li>
+                    </ul>
+                    
+                    <h4>2. 动力匹配与优化</h4>
+                    <p>动力匹配是新能源汽车设计中的关键环节，需要根据车辆的性能要求和使用工况，合理选择和匹配电机、电池和传动系统的参数。动力匹配的主要目标包括：</p>
+                    <ul>
+                        <li>满足车辆动力性能要求（加速性、最高车速等）</li>
+                        <li>优化能量效率，提高续驶里程</li>
+                        <li>保证系统的可靠性和寿命</li>
+                        <li>控制成本和重量</li>
+                    </ul>
+                    
+                    <h4>3. 电机与传动系统的连接</h4>
+                    <p>电机与传动系统的连接方式直接影响车辆的动力性能和效率。常见的连接方式包括：</p>
+                    <ul>
+                        <li>单速减速器直接连接</li>
+                        <li>多挡变速箱连接</li>
+                        <li>集成式电驱动桥</li>
+                    </ul>
+                    
+                    <h4>4. 热管理系统</h4>
+                    <p>电机系统的热管理对于保证系统的可靠性和性能至关重要。热管理系统需要有效控制电机、控制器和电池的温度，常用的冷却方式包括：</p>
+                    <ul>
+                        <li>风冷系统</li>
+                        <li>水冷系统</li>
+                        <li>油冷系统</li>
+                    </ul>
+                    
+                    <h4>5. 整车控制系统</h4>
+                    <p>整车控制系统负责协调控制电机系统、电池系统和其他车载系统，实现车辆的最佳性能和效率。主要功能包括：</p>
+                    <ul>
+                        <li>动力分配控制</li>
+                        <li>能量管理策略</li>
+                        <li>故障诊断与保护</li>
+                        <li>驾驶模式选择</li>
+                    </ul>
+                `
+            },
+            'fault-diagnosis': {
+                title: '故障诊断与维护',
+                content: `
+                    <h4>1. 电机系统常见故障类型</h4>
+                    <p>电机系统在使用过程中可能出现多种故障，主要包括：</p>
+                    <ul>
+                        <li>机械故障：轴承磨损、转子不平衡、定子绕组损坏等</li>
+                        <li>电气故障：绕组短路、断路、绝缘老化等</li>
+                        <li>控制器故障：功率器件损坏、控制电路故障等</li>
+                        <li>传感器故障：位置传感器、温度传感器失效等</li>
+                    </ul>
+                    
+                    <h4>2. 故障诊断方法</h4>
+                    <p>电机系统的故障诊断主要依靠以下方法：</p>
+                    <ul>
+                        <li>状态监测：通过传感器实时监测电机的电流、电压、温度等参数</li>
+                        <li>信号分析：对采集到的信号进行频谱分析、小波分析等</li>
+                        <li>模型诊断：基于电机数学模型的故障诊断方法</li>
+                        <li>智能诊断：利用人工智能技术进行故障诊断</li>
+                    </ul>
+                    
+                    <h4>3. 故障诊断技术</h4>
+                    <p>现代电机系统通常配备了完善的故障诊断功能，主要包括：</p>
+                    <ul>
+                        <li>过流保护：监测电机电流，防止过载</li>
+                        <li>过压/欠压保护：监测电源电压</li>
+                        <li>过热保护：监测电机和控制器温度</li>
+                        <li>过转速保护：防止电机超速运行</li>
+                        <li>短路保护：检测和保护系统免受过载短路</li>
+                    </ul>
+                    
+                    <h4>4. 电机系统维护要点</h4>
+                    <p>定期维护对于延长电机系统的使用寿命至关重要：</p>
+                    <ul>
+                        <li>定期检查冷却系统，确保散热良好</li>
+                        <li>检查电机和控制器的连接端子，确保接触良好</li>
+                        <li>定期清理电机表面的灰尘和杂物</li>
+                        <li>检查传动系统的润滑状况</li>
+                        <li>定期检查绝缘性能</li>
+                    </ul>
+                    
+                    <h4>5. 故障应急处理</h4>
+                    <p>当电机系统出现故障时，应采取以下应急措施：</p>
+                    <ul>
+                        <li>立即停车，切断电源</li>
+                        <li>不要尝试自行拆解维修高压部件</li>
+                        <li>联系专业维修人员进行检查和维修</li>
+                        <li>记录故障发生时的情况，以便分析故障原因</li>
+                    </ul>
+                `
+            },
+            'simulation-tech': {
+                title: '虚拟仿真技术',
+                content: `
+                    <h4>1. 虚拟仿真概述</h4>
+                    <p>电机系统虚拟仿真是通过建立电机及其控制系统的数学模型，在计算机环境中模拟系统的运行状态和性能。虚拟仿真技术在电机系统的设计、开发和测试中发挥着重要作用。</p>
+                    
+                    <h4>2. 常用仿真软件</h4>
+                    <p>电机系统仿真中常用的软件工具包括：</p>
+                    <ul>
+                        <li>MATLAB/Simulink：广泛应用于控制系统仿真</li>
+                        <li>Ansoft Maxwell：用于电机电磁场分析</li>
+                        <li>JMAG：专业的电机分析软件</li>
+                        <li>PSIM：电力电子仿真软件</li>
+                        <li>AMESim：多领域系统仿真软件</li>
+                    </ul>
+                    
+                    <h4>3. 电机建模方法</h4>
+                    <p>电机模型是虚拟仿真的基础，常见的建模方法包括：</p>
+                    <ul>
+                        <li>数学模型：基于电机的电磁关系建立的微分方程模型</li>
+                        <li>等效电路模型：将电机等效为电路元件组成的网络</li>
+                        <li>有限元模型：基于电磁场有限元分析的精确模型</li>
+                        <li>状态空间模型：用于控制系统分析的状态空间表达式</li>
+                    </ul>
+                    
+                    <h4>4. 仿真应用场景</h4>
+                    <p>电机系统虚拟仿真在以下方面有重要应用：</p>
+                    <ul>
+                        <li>电机设计优化：通过仿真分析不同结构参数对性能的影响</li>
+                        <li>控制算法验证：在实际硬件实现前验证控制算法的有效性</li>
+                        <li>系统性能预测：预测电机系统在不同工况下的性能</li>
+                        <li>故障模拟分析：模拟各种故障情况下的系统响应</li>
+                        <li>参数匹配优化：优化电机与控制器的参数匹配</li>
+                    </ul>
+                    
+                    <h4>5. 仿真结果分析</h4>
+                    <p>仿真结果的分析对于验证设计和优化系统至关重要：</p>
+                    <ul>
+                        <li>性能指标分析：效率、功率因数、转矩波动等</li>
+                        <li>动态响应分析：启动、加速、制动过程的响应特性</li>
+                        <li>谐波分析：电流、电压谐波含量及其影响</li>
+                        <li>损耗分析：铁损耗、铜损耗、机械损耗等</li>
+                        <li>温度场分析：电机温度分布情况</li>
+                    </ul>
+                `
+            },
+            'industry-standard': {
+                title: '行业标准与规范',
+                content: `
+                    <h4>1. 电机系统国家标准</h4>
+                    <p>中国新能源汽车电机系统相关的主要国家标准包括：</p>
+                    <ul>
+                        <li>GB/T 18488.1-2015：电动汽车用电机及其控制器 第1部分：技术条件</li>
+                        <li>GB/T 18488.2-2015：电动汽车用电机及其控制器 第2部分：试验方法</li>
+                        <li>GB/T 29307-2012：电动汽车用驱动电机系统可靠性试验方法</li>
+                        <li>GB/T 24347-2009：电动汽车DC/DC变换器</li>
+                        <li>GB/T 31467-2015：电动汽车用锂离子动力蓄电池包和系统</li>
+                    </ul>
+                    
+                    <h4>2. 行业标准</h4>
+                    <p>除国家标准外，还有一些行业标准对电机系统的设计和测试提出了要求：</p>
+                    <ul>
+                        <li>QC/T 893-2011：电动汽车用驱动电机系统</li>
+                        <li>QC/T 999-2015：电动汽车用电机控制器技术条件</li>
+                        <li>JB/T 10696-2011：中小型三相异步电动机能效限定值及能效等级</li>
+                        <li>NB/T 33006-2013：电动汽车用驱动电机系统技术条件</li>
+                    </ul>
+                    
+                    <h4>3. 国际标准</h4>
+                    <p>国际上与电机系统相关的主要标准包括：</p>
+                    <ul>
+                        <li>ISO 6469：电动汽车安全标准</li>
+                        <li>IEC 60034：旋转电机标准</li>
+                        <li>IEC 61800：可调速电气传动系统标准</li>
+                        <li>SAE J1979：车载诊断系统标准</li>
+                    </ul>
+                    
+                    <h4>4. 测试方法与要求</h4>
+                    <p>电机系统的测试通常包括以下项目：</p>
+                    <ul>
+                        <li>性能测试：效率、功率、转矩、转速等基本性能参数测试</li>
+                        <li>环境适应性测试：高低温、湿度、振动、盐雾等环境条件下的性能测试</li>
+                        <li>可靠性测试：寿命、耐久性、故障率等测试</li>
+                        <li>安全测试：绝缘性能、防护等级、电磁兼容等测试</li>
+                        <li>电磁兼容测试：EMI（电磁干扰）和EMS（电磁敏感度）测试</li>
+                    </ul>
+                    
+                    <h4>5. 认证要求</h4>
+                    <p>新能源汽车电机系统需要通过的主要认证包括：</p>
+                    <ul>
+                        <li>CCC认证：中国强制性产品认证</li>
+                        <li>欧盟CE认证</li>
+                        <li>美国UL认证</li>
+                        <li>车载产品认证：符合整车厂的特定要求</li>
+                    </ul>
+                `
+            }
+        };
+        
+        // 显示知识详情
+        function showKnowledgeDetail(category) {
+            const content = knowledgeContent[category];
+            if (content) {
+                document.getElementById('knowledge-categories').classList.add('hidden');
+                document.getElementById('knowledge-detail').classList.remove('hidden');
+                document.getElementById('detail-title').textContent = content.title;
+                document.getElementById('detail-content').innerHTML = content.content;
+            }
+        }
+        
+        // 显示知识列表
+        function showKnowledgeList() {
+            document.getElementById('knowledge-detail').classList.add('hidden');
+            document.getElementById('knowledge-categories').classList.remove('hidden');
+        }
+        
+        // 页面加载完成后设置事件监听
+        document.addEventListener('DOMContentLoaded', () => {
+            // 为知识卡片添加点击事件
+            document.querySelectorAll('.knowledge-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.getAttribute('data-category');
+                    if (category && knowledgeContent[category]) {
+                        showKnowledgeDetail(category);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>考点知识库 - 新能源汽车驱动电机技术学习平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .knowledge-base-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .knowledge-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .knowledge-header h1 {
+            color: #004085;
+            margin-bottom: 10px;
+        }
+        
+        .knowledge-header p {
+            color: #666;
+        }
+        
+        .knowledge-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+        
+        .knowledge-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 20px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+        
+        .knowledge-categories h3 {
+            color: #004085;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .category-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .category-item {
+            margin-bottom: 5px;
+        }
+        
+        .category-link {
+            display: block;
+            padding: 10px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .category-link:hover {
+            background-color: rgba(0, 102, 204, 0.05);
+            color: #0066cc;
+        }
+        
+        .category-link.active {
+            background-color: #0066cc;
+            color: white;
+        }
+        
+        .knowledge-main {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            color: #004085;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            font-size: 24px;
+        }
+        
+        .knowledge-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .knowledge-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .knowledge-item h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .knowledge-item p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .knowledge-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #ddd;
+        }
+        
+        .knowledge-details.show {
+            display: block;
+        }
+        
+        .knowledge-details ul {
+            padding-left: 20px;
+        }
+        
+        .knowledge-details li {
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .knowledge-details code {
+            background-color: #f5f5f5;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        
+        .knowledge-details blockquote {
+            border-left: 4px solid #0066cc;
+            padding-left: 15px;
+            margin-left: 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .toggle-details {
+            background: none;
+            border: none;
+            color: #0066cc;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+            text-decoration: underline;
+            display: flex;
+            align-items: center;
+        }
+        
+        .toggle-details:hover {
+            color: #0052a3;
+        }
+        
+        .toggle-details::before {
+            content: '▼';
+            margin-right: 5px;
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+        
+        .toggle-details.show::before {
+            transform: rotate(180deg);
+        }
+        
+        .knowledge-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .knowledge-tag {
+            background-color: rgba(0, 102, 204, 0.1);
+            color: #0066cc;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        
+        .search-container {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .knowledge-stats {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .related-knowledge {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .related-knowledge h4 {
+            color: #004085;
+            margin-bottom: 15px;
+        }
+        
+        .related-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .related-link {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+        }
+        
+        .related-link:hover {
+            background-color: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .knowledge-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .knowledge-sidebar {
+                position: static;
+                max-height: none;
+            }
+            
+            .knowledge-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>新能源汽车驱动电机及控制技术</h1>
+            <p>中职组 & 高校组 题目练习平台</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="knowledge.html">电机知识库</a></li>
+                <li><a href="knowledge-base.html" class="active">考点知识库</a></li>
+                <li><a href="exam.html">模拟考试</a></li>
+                <li><a href="competition-guide.html">竞赛指南</a></li>
+                <li><a href="practical-exam.html">实操考核模拟</a></li>
+                <li><a href="progress.html">学习进度</a></li>
+                <li><a href="wrong-questions.html">错题集</a></li>
+                <li><a href="review-report.html">复盘报告</a></li>
+                <li><a href="user-center.html">个人中心</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="knowledge-base-container">
+        <div class="knowledge-header">
+            <h1>考点知识库</h1>
+            <p>赛项核心知识点全掌握，助力竞赛成绩提升</p>
+        </div>
+        
+        <div class="knowledge-content">
+            <div class="knowledge-sidebar">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="搜索知识点...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                
+                <div class="knowledge-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">42</div>
+                        <div class="stat-label">知识点</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">分类</div>
+                    </div>
+                </div>
+                
+                <div class="knowledge-categories">
+                    <h3>知识分类</h3>
+                    <ul class="category-list">
+                        <li class="category-item"><a href="#motor-system" class="category-link active">电机系统基础</a></li>
+                        <li class="category-item"><a href="#high-voltage-safety">高压安全操作</a></li>
+                        <li class="category-item"><a href="#fault-detection">故障检测与诊断</a></li>
+                        <li class="category-item"><a href="#charging-system">充电系统原理</a></li>
+                        <li class="category-item"><a href="#control-technology">电机控制技术</a></li>
+                        <li class="category-item"><a href="#drivetrain">驱动系统集成</a></li>
+                        <li class="category-item"><a href="#maintenance">维护与保养</a></li>
+                        <li class="category-item"><a href="#standards">标准规范</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="knowledge-main">
+                <h2 class="section-title">电机系统基础</h2>
+                
+                <div class="knowledge-item">
+                    <h3>驱动电机类型与原理</h3>
+                    <p>新能源汽车常用驱动电机包括永磁同步电机、交流异步电机和开关磁阻电机，其中永磁同步电机因其高效率、高功率密度特性被广泛应用。</p>
+                    <div class="knowledge-tags">
+                        <span class="knowledge-tag">永磁同步电机</span>
+                        <span class="knowledge-tag">交流异步电机</span>
+                        <span class="knowledge-tag">效率特性</span>
+                    </div>
+                    <button class="toggle-details">查看详细内容</button>
+                    <div class="knowledge-details">
+                        <ul>
+                            <li><strong>永磁同步电机(PMSM)</strong>：利用永久磁铁产生磁场，具有高效率、高功率密度、响应速度快等优点</li>
+                            <li><strong>交流异步电机(IM)</strong>：通过定子绕组电流感应产生转子电流，结构简单、可靠性高，但效率相对较低</li>
+                            <li><strong>开关磁阻电机(SRM)</strong>：基于磁阻最小原理工作，结构简单、成本低，但噪声和振动较大</li>
+                        </ul>
+                        <blockquote>根据GB/T 18488.1-2015标准，驱动电机系统效率应不低于85%。</blockquote>
+                    </div>
+                </div>
+                
+                <div class="knowledge-item">
+                    <h3>电机控制系统组成</h3>
+                    <p>电机控制系统主要由控制器(VCU/MCU)、功率模块(IGBT/MOSFET)、电流传感器、电压传感器等组成，实现电机的启动、调速和制动功能。</p>
+                    <div class="knowledge-tags">
+                        <span class="knowledge-tag">控制器</span>
+                        <span class="knowledge-tag">功率模块</span>
+                        <span class="knowledge-tag">传感器</span>
+                    </div>
+                    <button class="toggle-details">查看详细内容</button>
+                    <div class="knowledge-details">
+                        <ul>
+                            <li><strong>电机控制器(MCU)</strong>：核心控制单元，负责电机运行算法实现、故障诊断和保护</li>
+                            <li><strong>功率模块</strong>：通常采用IGBT模块，实现直流电到交流电的转换</li>
+                            <li><strong>传感器系统</strong>：包括电流、电压、温度、位置传感器等，提供反馈信号</li>
+                            <li><strong>冷却系统</strong>：确保电机和控制器在允许温度范围内工作</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="knowledge-item">
+                    <h3>旋转变压器原理</h3>
+                    <p>旋转变压器是一种电磁式位置传感器，用于检测电机转子位置，为矢量控制提供必要的角度信息。</p>
+                    <div class="knowledge-tags">
+                        <span class="knowledge-tag">位置传感器</span>
+                        <span class="knowledge-tag">矢量控制</span>
+                        <span class="knowledge-tag">信号处理</span>
+                    </div>
+                    <button class="toggle-details">查看详细内容</button>
+                    <div class="knowledge-details">
+                        <ul>
+                            <li><strong>工作原理</strong>：基于电磁感应原理，由定子和转子绕组组成，通过测量感应电动势的幅值和相位确定转子位置</li>
+                            <li><strong>信号处理</strong>：需要专用解码芯片将旋变信号转换为数字角度信号</li>
+                            <li><strong>故障诊断</strong>：常见故障包括开路、短路、信号干扰等，需通过阻值测量和信号波形分析进行判断</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="related-knowledge">
+                    <h4>相关学习资源</h4>
+                    <div class="related-links">
+                        <a href="#" class="related-link">
+                            <h5>电机矢量控制原理详解</h5>
+                            <p>深入理解FOC控制算法</p>
+                        </a>
+                        <a href="#" class="related-link">
+                            <h5>新能源汽车电机系统标准规范</h5>
+                            <p>GB/T 18488系列标准解读</p>
+                        </a>
+                        <a href="#" class="related-link">
+                            <h5>旋转变压器调试与校准</h5>
+                            <p>实际操作视频教程</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 新能源汽车驱动电机及控制技术题目练习平台. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 切换知识点详情显示
+            const toggleButtons = document.querySelectorAll('.toggle-details');
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const details = this.nextElementSibling;
+                    details.classList.toggle('show');
+                    this.classList.toggle('show');
+                    this.textContent = details.classList.contains('show') ? '收起详细内容' : '查看详细内容';
+                });
+            });
+            
+            // 分类导航切换
+            const categoryLinks = document.querySelectorAll('.category-link');
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 更新活动状态
+                    categoryLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 这里可以添加内容切换逻辑
+                    const targetId = this.getAttribute('href').substring(1);
+                    console.log('切换到分类：', targetId);
+                    
+                    // 模拟更新主内容标题
+                    const sectionTitle = document.querySelector('.section-title');
+                    sectionTitle.textContent = this.textContent;
+                    
+                    // 实际项目中，这里应该根据分类加载对应的知识点内容
+                });
+            });
+            
+            // 搜索功能
+            const searchInput = document.querySelector('.search-input');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const knowledgeItems = document.querySelectorAll('.knowledge-item');
+                
+                knowledgeItems.forEach(item => {
+                    const title = item.querySelector('h3').textContent.toLowerCase();
+                    const content = item.querySelector('p').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

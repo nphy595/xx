@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>错题集 - 新能源汽车驱动电机技术学习平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .wrong-questions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .wrong-questions-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .wrong-questions-header h1 {
+            color: #004085;
+            margin-bottom: 10px;
+        }
+        
+        .wrong-questions-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .filter-label {
+            color: #333;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+        
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+        
+        .clear-btn {
+            padding: 8px 16px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        
+        .clear-btn:hover {
+            background: #5a6268;
+        }
+        
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .question-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            background: #dc3545;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .question-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .question-category {
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        
+        .question-content {
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .question-options {
+            margin-bottom: 20px;
+        }
+        
+        .option-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s ease;
+        }
+        
+        .option-item.correct {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        
+        .option-item.incorrect {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        
+        .option-letter {
+            font-weight: bold;
+            min-width: 20px;
+        }
+        
+        .explanation-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .explanation-content {
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .card-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .remove-btn {
+            padding: 8px 16px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        
+        .remove-btn:hover {
+            background: #c82333;
+        }
+        
+        .practice-again-btn {
+            padding: 8px 16px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        
+        .practice-again-btn:hover {
+            background: #218838;
+        }
+        
+        .empty-state {
+            background: white;
+            padding: 60px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .empty-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            color: #6c757d;
+        }
+        
+        .empty-title {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        
+        .empty-text {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .study-now-btn {
+            padding: 12px 24px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .study-now-btn:hover {
+            background: #0056b3;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 5px;
+        }
+        
+        .page-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover {
+            background: #f8f9fa;
+        }
+        
+        .page-btn.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        @media (max-width: 768px) {
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-label {
+                margin-bottom: 5px;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .question-meta {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">新能源电机学习平台</span>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="knowledge.html">电机知识库</a></li>
+                    <li><a href="knowledge-base.html">考点知识库</a></li>
+                    <li><a href="exam.html">模拟考试</a></li>
+                    <li><a href="competition-guide.html">竞赛指南</a></li>
+                    <li><a href="practical-exam.html">实操考核模拟</a></li>
+                    <li><a href="progress.html">学习进度</a></li>
+                    <li><a href="wrong-questions.html" class="active">错题集</a></li>
+                    <li><a href="review-report.html">复盘报告</a></li>
+                    <li><a href="user-center.html">个人中心</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrong-questions-container">
+        <section class="wrong-questions-header">
+            <h1>错题集</h1>
+            <p>针对性地复习答错的题目，巩固知识点</p>
+        </section>
+
+        <section class="filter-section">
+            <label class="filter-label">分类：</label>
+            <select id="category-filter" class="filter-select">
+                <option value="all">全部分类</option>
+                <option value="motor-types">电机基础</option>
+                <option value="motor-control">电机控制</option>
+                <option value="system-integration">系统集成</option>
+                <option value="simulation-tech">虚拟仿真</option>
+            </select>
+            
+            <label class="filter-label">难度：</label>
+            <select id="difficulty-filter" class="filter-select">
+                <option value="all">全部难度</option>
+                <option value="easy">简单</option>
+                <option value="medium">中等</option>
+                <option value="hard">困难</option>
+            </select>
+            
+            <input type="text" id="search-input" class="search-input" placeholder="搜索题目...">
+            
+            <button id="clear-filter-btn" class="clear-btn">清除筛选</button>
+        </section>
+
+        <section class="questions-list" id="wrong-questions-list">
+            <!-- 错题卡片将通过JavaScript动态生成 -->
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">📚</div>
+                <h2 class="empty-title">暂无错题记录</h2>
+                <p class="empty-text">继续学习和练习，答错的题目会自动添加到这里</p>
+                <a href="index.html" class="study-now-btn">开始学习</a>
+            </div>
+        </section>
+
+        <section class="pagination" id="pagination" style="display: none;">
+            <button class="page-btn" id="prev-btn" disabled>上一页</button>
+            <div id="page-numbers"></div>
+            <button class="page-btn" id="next-btn" disabled>下一页</button>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>新能源汽车驱动电机技术学习平台</h3>
+                    <p>为新能源汽车技术学习者提供专业的学习资源和练习环境</p>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="knowledge.html">电机知识库</a></li>
+                        <li><a href="exam.html">模拟考试</a></li>
+                        <li><a href="progress.html">学习进度</a></li>
+                        <li><a href="wrong-questions.html">错题集</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 新能源汽车驱动电机技术学习平台. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 加载所有问题数据（从questions.js）
+        let allQuestions = [];
+        let wrongQuestions = [];
+        let filteredQuestions = [];
+        let currentPage = 1;
+        const questionsPerPage = 5;
+        
+        // 获取问题数据
+        function loadQuestions() {
+            // 尝试从questions.js获取问题
+            if (window.questions && Array.isArray(window.questions)) {
+                allQuestions = window.questions;
+            } else {
+                // 如果无法获取，使用模拟数据
+                console.log('使用模拟问题数据');
+                allQuestions = [
+                    {
+                        "id": 1,
+                        "category": "motor-types",
+                        "difficulty": "easy",
+                        "question": "以下哪种电机不是新能源汽车常用的驱动电机类型？",
+                        "options": {
+                            "A": "永磁同步电机(PMSM)",
+                            "B": "异步感应电机(IM)",
+                            "C": "开关磁阻电机(SRM)",
+                            "D": "交流异步发电机"
+                        },
+                        "answer": "D",
+                        "explanation": "新能源汽车常用的驱动电机类型包括永磁同步电机(PMSM)、异步感应电机(IM)和开关磁阻电机(SRM)。交流异步发电机主要用于发电，不是驱动电机。"
+                    },
+                    {
+                        "id": 2,
+                        "category": "motor-control",
+                        "difficulty": "medium",
+                        "question": "矢量控制技术的主要目的是什么？",
+                        "options": {
+                            "A": "提高电机效率",
+                            "B": "实现电机的高性能控制",
+                            "C": "降低电机成本",
+                            "D": "简化控制系统结构"
+                        },
+                        "answer": "B",
+                        "explanation": "矢量控制技术通过坐标变换，将三相交流电机的控制转化为类似直流电机的控制，从而实现电机的高性能控制，包括快速响应和高精度调速。"
+                    }
+                ];
+            }
+        }
+        
+        // 加载错题数据
+        function loadWrongQuestions() {
+            // 从localStorage获取错题数据
+            const storedWrongQuestions = JSON.parse(localStorage.getItem('wrongQuestions') || '[]');
+            
+            // 如果没有错题，使用模拟数据
+            if (storedWrongQuestions.length === 0) {
+                // 创建模拟错题数据
+                const mockWrongQuestions = [
+                    {
+                        "questionId": 1,
+                        "userAnswer": "C",
+                        "timestamp": new Date(Date.now() - 86400000).toISOString(),
+                        "category": "motor-types",
+                        "difficulty": "easy"
+                    },
+                    {
+                        "questionId": 2,
+                        "userAnswer": "A",
+                        "timestamp": new Date(Date.now() - 172800000).toISOString(),
+                        "category": "motor-control",
+                        "difficulty": "medium"
+                    }
+                ];
+                localStorage.setItem('wrongQuestions', JSON.stringify(mockWrongQuestions));
+                wrongQuestions = mockWrongQuestions;
+            } else {
+                wrongQuestions = storedWrongQuestions;
+            }
+            
+            // 合并错题与问题详情
+            filteredQuestions = wrongQuestions.map(wq => {
+                const question = allQuestions.find(q => q.id === wq.questionId);
+                return question ? { ...question, userAnswer: wq.userAnswer, timestamp: wq.timestamp } : null;
+            }).filter(q => q !== null);
+        }
+        
+        // 渲染错题列表
+        function renderWrongQuestions() {
+            const questionsList = document.getElementById('wrong-questions-list');
+            const emptyState = document.getElementById('empty-state');
+            const pagination = document.getElementById('pagination');
+            
+            if (filteredQuestions.length === 0) {
+                questionsList.innerHTML = '';
+                questionsList.appendChild(emptyState);
+                pagination.style.display = 'none';
+                return;
+            }
+            
+            // 计算分页
+            const totalPages = Math.ceil(filteredQuestions.length / questionsPerPage);
+            const startIndex = (currentPage - 1) * questionsPerPage;
+            const endIndex = Math.min(startIndex + questionsPerPage, filteredQuestions.length);
+            const currentQuestions = filteredQuestions.slice(startIndex, endIndex);
+            
+            // 渲染错题卡片
+            questionsList.innerHTML = '';
+            currentQuestions.forEach((question, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">${startIndex + index + 1}</span>
+                        <div class="question-meta">
+                            <span class="question-category">
+                                ${getCategoryName(question.category)}
+                            </span>
+                            <span>${getDifficultyName(question.difficulty)}</span>
+                            <span>${formatTimeAgo(question.timestamp)}</span>
+                        </div>
+                    </div>
+                    <div class="question-content">${question.question}</div>
+                    <div class="question-options">
+                        ${Object.entries(question.options).map(([key, value]) => `
+                            <div class="option-item ${key === question.answer ? 'correct' : key === question.userAnswer ? 'incorrect' : ''}">
+                                <span class="option-letter">${key}</span>
+                                <span class="option-text">${value}</span>
+                                ${key === question.answer ? '<span class="option-mark">✓ 正确答案</span>' : ''}
+                                ${key === question.userAnswer && key !== question.answer ? '<span class="option-mark">✗ 你的答案</span>' : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="explanation-section">
+                        <div class="explanation-title">解析</div>
+                        <div class="explanation-content">${question.explanation}</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="remove-btn" data-id="${question.id}">从错题集中移除</button>
+                        <button class="practice-again-btn" data-id="${question.id}">再次练习</button>
+                    </div>
+                `;
+                questionsList.appendChild(card);
+            });
+            
+            // 渲染分页
+            renderPagination(totalPages);
+            
+            // 添加事件监听
+            addCardEventListeners();
+        }
+        
+        // 渲染分页
+        function renderPagination(totalPages) {
+            const pagination = document.getElementById('pagination');
+            const pageNumbers = document.getElementById('page-numbers');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            pagination.style.display = 'flex';
+            pageNumbers.innerHTML = '';
+            
+            // 生成页码按钮
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    renderWrongQuestions();
+                });
+                pageNumbers.appendChild(pageBtn);
+            }
+            
+            // 更新上一页/下一页按钮状态
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+            
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderWrongQuestions();
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderWrongQuestions();
+                }
+            });
+        }
+        
+        // 添加卡片事件监听
+        function addCardEventListeners() {
+            // 移除按钮事件
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const questionId = parseInt(this.getAttribute('data-id'));
+                    removeFromWrongQuestions(questionId);
+                });
+            });
+            
+            // 再次练习按钮事件
+            document.querySelectorAll('.practice-again-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const questionId = parseInt(this.getAttribute('data-id'));
+                    practiceAgain(questionId);
+                });
+            });
+        }
+        
+        // 从错题集中移除
+        function removeFromWrongQuestions(questionId) {
+            if (confirm('确定要从错题集中移除这道题吗？')) {
+                const storedWrongQuestions = JSON.parse(localStorage.getItem('wrongQuestions') || '[]');
+                const updatedWrongQuestions = storedWrongQuestions.filter(wq => wq.questionId !== questionId);
+                localStorage.setItem('wrongQuestions', JSON.stringify(updatedWrongQuestions));
+                
+                // 更新当前列表
+                filteredQuestions = filteredQuestions.filter(q => q.id !== questionId);
+                renderWrongQuestions();
+                
+                // 更新进度页面数据
+                updateProgressData();
+            }
+        }
+        
+        // 再次练习
+        function practiceAgain(questionId) {
+            // 保存当前要练习的题目ID到localStorage
+            localStorage.setItem('practiceQuestionId', questionId);
+            
+            // 跳转到练习页面
+            window.location.href = 'index.html?practiceId=' + questionId;
+        }
+        
+        // 应用筛选
+        function applyFilters() {
+            const categoryFilter = document.getElementById('category-filter').value;
+            const difficultyFilter = document.getElementById('difficulty-filter').value;
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            
+            // 重置页码
+            currentPage = 1;
+            
+            // 应用筛选
+            filteredQuestions = wrongQuestions.map(wq => {
+                const question = allQuestions.find(q => q.id === wq.questionId);
+                return question ? { ...question, userAnswer: wq.userAnswer, timestamp: wq.timestamp } : null;
+            }).filter(q => {
+                if (!q) return false;
+                
+                const matchesCategory = categoryFilter === 'all' || q.category === categoryFilter;
+                const matchesDifficulty = difficultyFilter === 'all' || q.difficulty === difficultyFilter;
+                const matchesSearch = searchTerm === '' || 
+                    q.question.toLowerCase().includes(searchTerm) ||
+                    Object.values(q.options).some(option => option.toLowerCase().includes(searchTerm));
+                
+                return matchesCategory && matchesDifficulty && matchesSearch;
+            });
+            
+            // 重新渲染
+            renderWrongQuestions();
+        }
+        
+        // 清除筛选
+        function clearFilters() {
+            document.getElementById('category-filter').value = 'all';
+            document.getElementById('difficulty-filter').value = 'all';
+            document.getElementById('search-input').value = '';
+            applyFilters();
+        }
+        
+        // 获取分类名称
+        function getCategoryName(category) {
+            const categories = {
+                'motor-types': '电机基础',
+                'motor-control': '电机控制',
+                'system-integration': '系统集成',
+                'simulation-tech': '虚拟仿真'
+            };
+            return categories[category] || category;
+        }
+        
+        // 获取难度名称
+        function getDifficultyName(difficulty) {
+            const difficulties = {
+                'easy': '简单',
+                'medium': '中等',
+                'hard': '困难'
+            };
+            return difficulties[difficulty] || difficulty;
+        }
+        
+        // 格式化时间为相对时间
+        function formatTimeAgo(timestamp) {
+            const now = new Date();
+            const time = new Date(timestamp);
+            const diffMs = now - time;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+            
+            if (diffMins < 1) return '刚刚';
+            if (diffMins < 60) return `${diffMins}分钟前`;
+            if (diffHours < 24) return `${diffHours}小时前`;
+            if (diffDays < 7) return `${diffDays}天前`;
+            return time.toLocaleDateString();
+        }
+        
+        // 更新进度数据
+        function updateProgressData() {
+            const userProgress = JSON.parse(localStorage.getItem('userProgress') || '{}');
+            // 这里可以更新进度数据
+            localStorage.setItem('userProgress', JSON.stringify(userProgress));
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 加载问题数据
+            loadQuestions();
+            
+            // 加载错题数据
+            loadWrongQuestions();
+            
+            // 渲染错题列表
+            renderWrongQuestions();
+            
+            // 添加筛选事件监听
+            document.getElementById('category-filter').addEventListener('change', applyFilters);
+            document.getElementById('difficulty-filter').addEventListener('change', applyFilters);
+            document.getElementById('search-input').addEventListener('input', applyFilters);
+            document.getElementById('clear-filter-btn').addEventListener('click', clearFilters);
+        });
+    </script>
+</body>
+</html>

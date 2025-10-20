@@ -1,0 +1,474 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 头部样式 */
+header {
+    background: linear-gradient(135deg, #1e5799 0%, #2989d8 50%, #207cca 51%, #7db9e8 100%);
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.8em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+/* 导航样式 */
+nav {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    margin: 0 5px;
+}
+
+nav ul li a {
+    display: block;
+    padding: 15px 20px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+nav ul li a:hover {
+    background-color: #2989d8;
+    color: white;
+}
+
+/* 通用区块样式 */
+.section {
+    padding: 60px 0;
+}
+
+.section:nth-child(even) {
+    background-color: white;
+}
+
+.section h2 {
+    text-align: center;
+    font-size: 2.2em;
+    margin-bottom: 40px;
+    color: #1e5799;
+    position: relative;
+}
+
+.section h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #2989d8, #7db9e8);
+    margin: 15px auto 0;
+}
+
+/* 首页英雄区样式 */
+.hero {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+/* 按钮样式 */
+.btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #2989d8, #207cca);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1em;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(41, 137, 216, 0.3);
+    margin-right: 15px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(41, 137, 216, 0.4);
+}
+
+.btn-secondary {
+    display: inline-block;
+    background-color: #6c757d;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+}
+
+/* CTA按钮容器样式 */
+.cta-container {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.cta-btn.secondary {
+    background-color: #ff9800;
+    color: white;
+}
+
+.cta-btn.secondary:hover {
+    background-color: #f57c00;
+}
+
+/* 分类卡片样式 */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.category-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-top: 4px solid #2989d8;
+}
+
+.category-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.category-card h3 {
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    color: #1e5799;
+}
+
+.category-card p {
+    color: #666;
+}
+
+/* 练习区样式 */
+.practice-options {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.practice-options label {
+    display: inline-block;
+    margin-right: 15px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.practice-options select {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-right: 20px;
+    margin-bottom: 15px;
+    font-size: 1em;
+}
+
+.practice-options button {
+    margin-top: 10px;
+}
+
+/* 题目容器样式 */
+#question-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.question-number {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #1e5799;
+}
+
+.difficulty-tag {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.difficulty-tag[data-difficulty="easy"] {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.difficulty-tag[data-difficulty="medium"] {
+    background-color: #fff3e0;
+    color: #ef6c00;
+}
+
+.difficulty-tag[data-difficulty="hard"] {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.question-content {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.question-options {
+    margin-bottom: 30px;
+}
+
+.question-option {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 2px solid #f0f0f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.question-option:hover {
+    border-color: #2989d8;
+    background-color: #f8f9ff;
+}
+
+.question-option.selected {
+    border-color: #2989d8;
+    background-color: #e3f2fd;
+}
+
+.question-option input[type="radio"] {
+    margin-right: 15px;
+    margin-top: 4px;
+}
+
+.question-option label {
+    cursor: pointer;
+    flex: 1;
+}
+
+.question-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 结果容器样式 */
+#result-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#result-container h3 {
+    text-align: center;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #1e5799;
+}
+
+#result-container p {
+    text-align: center;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+#score {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #2989d8;
+}
+
+#accuracy {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #4caf50;
+}
+
+#incorrect-questions {
+    margin-top: 30px;
+}
+
+.incorrect-question {
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+    border-left: 4px solid #ff5722;
+    border-radius: 5px;
+}
+
+.incorrect-question h4 {
+    color: #d32f2f;
+    margin-bottom: 10px;
+}
+
+/* 关于页面样式 */
+#about p {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 20px;
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #666;
+}
+
+/* 页脚样式 */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+footer p {
+    opacity: 0.8;
+}
+
+/* 隐藏元素 */
+.hidden {
+    display: none;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.2em;
+    }
+    
+    .section h2 {
+        font-size: 1.8em;
+    }
+    
+    .hero h2 {
+        font-size: 2em;
+    }
+    
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .question-actions {
+        flex-direction: column;
+    }
+    
+    .question-actions button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .question-actions button:last-child {
+        margin-bottom: 0;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    nav ul li {
+        margin: 0;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    
+    .btn-primary, .btn-secondary {
+        margin-right: 0;
+        margin-bottom: 15px;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .cta-container {
+        flex-direction: column;
+    }
+    
+    .cta-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
